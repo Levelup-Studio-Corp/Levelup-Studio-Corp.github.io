@@ -8,8 +8,8 @@
 <header><small>LZ　/　VOYAGE ATLAS</small><h1>바다에서 본 세계</h1><p>게임 개발 중 촬영한 경관입니다. 장소를 열면 주소로 공유할 수 있습니다. 선상은 배 위에서, 근접과 항공은 별도 카메라로 촬영했습니다. 이전 화면과 시점·날씨가 다를 수 있습니다.</p></header>
 <nav><input id="q" placeholder="장소 이름 또는 ID 검색" aria-label="장소 검색"><select id="region" aria-label="권역"><option value="">모든 권역</option><option value="old">기존 명소</option><option value="PAC">태평양</option><option value="EUR">유럽</option><option value="AMR">아메리카</option><option value="SEA">인도양·서아시아 등</option><option value="multi">추가 촬영</option></select><output></output></nav>
 <main></main><button id="more">더 보기</button>
-<dialog><footer><b id="title"></b><a id="ref" target="_blank" rel="noopener">참고 자료 ↗</a><button id="close">닫기</button></footer><img id="photo" alt=""><div id="paired" hidden><figure><img id="one" alt="정방폭포 원래 높이"><figcaption>1배 · 23m</figcaption></figure><figure><img id="four" alt="정방폭포 확대 높이"><figcaption>4배 · 92m</figcaption></figure></div><div id="scaleNote" hidden>폭 8m 고정 · 4배 최종은 절벽 양끝을 주변 해안에 맞췄습니다. 같은 구도에서도 날씨와 파도는 달라질 수 있습니다.</div><footer><button id="prev">← 이전</button><button id="compare" hidden>이전 화면</button><button id="split" hidden>나란히 보기</button><select id="shot" aria-label="촬영 구도"></select><button id="next">다음 →</button><button id="share">링크 복사</button></footer></dialog>
-<script src="views.js?v=6c91de9a108b"></script><script>
+<dialog><footer><b id="title"></b><a id="ref" target="_blank" rel="noopener">참고 자료 ↗</a><button id="close">닫기</button></footer><img id="photo" alt=""><div id="paired" hidden><figure><img id="one" alt="정방폭포 원래 높이"><figcaption id="leftLabel">1배 · 23m</figcaption></figure><figure><img id="four" alt="정방폭포 확대 높이"><figcaption id="rightLabel">4배 · 92m</figcaption></figure></div><div id="scaleNote" hidden>폭 8m 고정 · 4배 최종은 절벽 양끝을 주변 해안에 맞췄습니다. 같은 구도에서도 날씨와 파도는 달라질 수 있습니다.</div><footer><button id="prev">← 이전</button><button id="compare" hidden>이전 화면</button><button id="split" hidden>나란히 보기</button><select id="shot" aria-label="촬영 구도"></select><button id="next">다음 →</button><button id="share">링크 복사</button></footer></dialog>
+<script src="views.js?v=65d5b8d3e063"></script><script>
 const $=s=>document.querySelector(s), d=$('dialog'),grid=$('main'),sel=$('#shot')
 let list=[],current,limit
 const rank=id=>['old36','PAC029','PAC178','old02','PAC176','EUR030','AMR167','SEA245'].indexOf(id)+1||99;views.sort((a,b)=>rank(a.id)-rank(b.id))
@@ -33,18 +33,26 @@ function openView(){
  $('#title').textContent=v.name+' · '+v.id;$('#ref').hidden=!/^https?:/.test(v.ref);$('#ref').href=v.ref
  sel.replaceChildren(...v.views.map(([name],j)=>new Option((j+1)+' / '+v.views.length+' '+name,j)))
  sel.value=i;$('#compare').hidden=!v.previous||v.views[i][1]===v.id
- const key=v.views[i][1],other=v.pairs?.[key]
+ const key=v.views[i][1],wide=key.startsWith('jb32')
+ const widthPair=wide||mode==='width'||mode==='widthpair'
+ const other=widthPair?v.widths?.[key]:v.pairs?.[key]
+ const after=widthPair?wide:key.startsWith('jb4')
+ $('#compare').datasetMode=widthPair?'width':'height'
  $('#paired').hidden=true;$('#photo').hidden=false
  $('#scaleNote').hidden=$('#split').hidden=!other
  $('#split').textContent='나란히 보기'
  if(other){
-   const after=key.startsWith('jb4')
+   $('#leftLabel').textContent=widthPair?'높이만 4배 · 폭 8m':'1배 · 23m'
+   $('#rightLabel').textContent=widthPair?'높이와 폭 4배 · 폭 32m':'4배 · 92m'
+   $('#one').alt=$('#leftLabel').textContent
+   $('#four').alt=$('#rightLabel').textContent
+   $('#scaleNote').textContent=widthPair?'낙차 92m 고정 · 물줄기 폭과 착수부, 물보라 비교. 날씨와 파도는 다를 수 있습니다.':'폭 8m 고정 · 낙차 23m와 92m 비교. 날씨와 파도는 다를 수 있습니다.'
    $('#one').src='views/'+(after?other:key)+'.webp'
    $('#four').src='views/'+(after?key:other)+'.webp'
  }
- $('#compare').textContent=other?(key.startsWith('jb4')?'1배 보기':'4배 보기'):'이전 화면';$('#photo').src='views/'+v.views[i][1]+'.webp';$('#photo').alt=v.name;$('#share').textContent='링크 복사'
+ $('#compare').textContent=other?(widthPair?(wide?'8m 보기':'32m 보기'):(after?'1배 보기':'4배 보기')):'이전 화면';$('#photo').src='views/'+v.views[i][1]+'.webp';$('#photo').alt=v.name;$('#share').textContent='링크 복사'
  if(!d.open)d.showModal()
- if(other&&mode==='pair')$('#split').click()
+ if(other&&(mode==='pair'||mode==='widthpair'))$('#split').click()
 }
 function move(step){let a=list.includes(current)?list:views;location.hash=a[(a.indexOf(current)+step+a.length)%a.length].id}
 $('#split').onclick=()=>{
@@ -53,14 +61,15 @@ $('#split').onclick=()=>{
  $('#split').textContent=show?'한 장 보기':'나란히 보기'
 }
 $('#compare').onclick=()=>{
- const other=current.pairs?.[current.views[+sel.value][1]]
- if(other){location.hash=current.id+'/'+other;return}
+ const widths=$('#compare').datasetMode==='width'
+ const other=(widths?current.widths:current.pairs)?.[current.views[+sel.value][1]]
+ if(other){location.hash=current.id+'/'+other+(widths?'/width':'');return}
  const before=$('#compare').textContent==='이전 화면'
  $('#photo').src='views/'+(before?current.id:current.views[+sel.value][1])+'.webp'
  $('#compare').textContent=before?'최신 화면':'이전 화면'
 }
 $('#next').onclick=()=>move(1);$('#prev').onclick=()=>move(-1)
-$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+location.search+'#'+current.id+'/'+($('#compare').textContent==='최신 화면'?current.id:current.views[+sel.value][1])+($('#paired').hidden?'':'/pair'));$('#share').textContent='복사됨'}catch{prompt('공유 주소',location.href)}}
+$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+location.search+'#'+current.id+'/'+($('#compare').textContent==='최신 화면'?current.id:current.views[+sel.value][1])+($('#compare').datasetMode==='width'?($('#paired').hidden?'/width':'/widthpair'):($('#paired').hidden?'':'/pair')));$('#share').textContent='복사됨'}catch{prompt('공유 주소',location.href)}}
 sel.onchange=()=>location.hash=current.id+'/'+current.views[+sel.value][1]
 $('#close').onclick=()=>d.close();d.onclose=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 d.onkeydown=e=>{if(e.target!==sel&&['ArrowRight','ArrowLeft'].includes(e.key))move(e.key==='ArrowRight'?1:-1)}
