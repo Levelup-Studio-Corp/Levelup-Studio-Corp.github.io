@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EarthTest · 함포와 받침대</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f4ec;--mint:#a9edda;--line:#283944;--soft:#a6bac5;--bg:#0a1218;--gap:clamp(14px,1.65vw,30px)}
+*{box-sizing:border-box}body{font:14px/1.5 "Malgun Gothic",sans-serif;margin:0 auto;background:var(--bg);color:var(--ink);padding:clamp(17px,2.3vw,44px);max-width:2050px;word-break:keep-all}
+header,footer,.row,.split,.tools,.choice{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.split{justify-content:space-between}
+header{margin-bottom:18px}small{color:#6fd8c1;letter-spacing:.18em;font:bold 12px/1.8 Arial,sans-serif}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.2vw,36px);line-height:1.36;letter-spacing:-.055em}h2{font-size:clamp(18px,1.55vw,25px);letter-spacing:-.04em}
+.muted,footer,.hint{color:var(--soft);font-size:13px}a{color:#90d9ca;text-decoration:none}a:hover{text-decoration:underline}
+button,input{appearance:none;font:inherit;color:#c6d8de;background:#14242e;border:1px solid transparent;border-radius:7px;cursor:pointer;min-width:0;padding:.54em .8em;line-height:1.35}
+button:hover,:focus-visible{border-color:var(--mint);outline:none}a:focus-visible{outline:2px solid var(--mint)}
+button[aria-pressed=true]{background:var(--mint);color:#071f25;font-weight:bold}button:disabled{opacity:.42;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,27vw,466px);gap:var(--gap);margin-bottom:20px}
+article{min-width:0}
+figure{margin:0 0 16px;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#14242e;border-radius:9px;--cut:50%}
+figure img,.rail,#wipe{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0}
+figure img{object-fit:contain}figure.studio{aspect-ratio:900/640}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.rail{width:2px;left:var(--cut);transform:translateX(-50%);background:white;filter:drop-shadow(0 1px 5px #061a2fcc)}
+.rail:after{content:"◂　▸";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px;border-radius:28px;background:#0a1c29ba;white-space:nowrap;border:1px solid white;color:white}
+#wipe{opacity:0;cursor:ew-resize;padding:0;touch-action:pan-y}figure:focus-within{outline:2px solid var(--mint)}
+figure b{position:absolute;top:3%;left:2%;max-width:44%;padding:5px 11px;background:#0c1c27cf;border-radius:5px;font-size:13px}
+figure b+b{left:auto;right:2%}.single #left,.single .rail,.single #wipe,.single #a{display:none}
+.single #b{top:auto;bottom:3%;left:2%;right:auto;letter-spacing:.025em;font-weight:normal}
+.tag{color:#f1c991;font:600 14px/1.4 Consolas,monospace}#byline{margin-top:4px}#id{user-select:all;color:#d8b886;font:13px Consolas,monospace}
+.tools{margin-top:14px;gap:7px}.tools button{font-size:13px}.tools .rule{width:1px;height:21px;background:var(--line);margin:0 4px}
+.hint{margin-top:10px}.arrows button{font-size:18px;min-width:38px;padding:.25em .5em}
+aside{border-left:1px solid var(--line);padding-left:var(--gap);min-height:0;display:flex;flex-direction:column;gap:12px;position:relative}
+aside h2{font-size:18px}#search{width:100%;cursor:text;padding:.6em .8em;border-color:#2a404f;background:#101d26}#search:focus{border-color:var(--mint)}
+#search::placeholder{color:#91a7b5}
+#tabs{display:flex;gap:5px}#tabs button{flex:auto;font-size:13px;padding:.47em .5em}
+.list{position:relative;flex:1;min-height:375px}
+nav{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:6px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3a5765 transparent}
+nav button{display:flex;gap:7px;text-align:left;align-items:center;min-height:38px;font-size:clamp(12px,.92vw,15px);padding:.48em .55em;letter-spacing:-.03em;overflow-wrap:anywhere}
+nav span{font:12px/1 Consolas,monospace;color:#88b9b6}nav button[aria-pressed=true] span{color:#265851}
+nav button[data-pin=true]{border-color:#e8c798}nav button[data-pin=true]:not([aria-pressed=true]) span{color:#e8c798}
+aside .muted{font-size:12px}
+footer{padding-top:15px;border-top:1px solid var(--line);gap:16px}footer .row{gap:16px}
+#panorama{display:flex;align-items:center;gap:10px;padding:0 12px 0 0;overflow:hidden;font-size:13px}
+#panorama img{display:block;width:74px;height:46px;object-fit:cover}
+dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;width:min(94vw,1520px);max-height:95vh}
+dialog::backdrop{background:#03080ed9}dialog img{width:100%;max-height:76vh;object-fit:contain;margin-top:12px;display:block;border-radius:6px}dialog .row{margin-top:12px}
+[hidden]{display:none!important}
+@media(min-width:1001px){body{max-width:clamp(1040px,calc(160vh - 500px + clamp(315px,27vw,466px) + 6.25vw),2050px);padding-block:clamp(12px,2vh,30px)}header{margin-bottom:12px}figure{margin-bottom:12px}.list{min-height:305px}}
+@media(max-width:1000px){main{display:block}aside{border:0;padding:16px 0 0;margin-top:17px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}.list,aside>p{grid-column:1/-1}#tabs{grid-area:2/1/3/3}.list{min-height:0}nav{position:relative;grid-template-columns:repeat(3,minmax(0,1fr))}header>.muted{display:none}}
+@media(max-width:640px){body{padding:14px}h1{font-size:22px}header{margin-bottom:12px}small{font-size:10px}#panorama img{width:44px;height:37px}#panorama{gap:6px;padding-right:6px;font-size:12px}
+figure b{font-size:11px;padding:4px 7px}.rail:after{padding:6px}.tools{gap:5px}.tools button{padding:.55em .65em;font-size:12px}.tools .rule{display:none}
+nav{grid-template-columns:repeat(2,minmax(0,1fr))}#byline,.hint{font-size:12px}.split>.row{gap:6px}.arrows a{font-size:12px}#id{display:block;margin-top:3px}.arrows button{min-width:32px;font-size:16px}.row h2{font-size:17px}aside .split{justify-content:start}footer{font-size:12px}}
+</style>
+<header>
+<div><small>EARTHTEST　/　SHIP ART</small><h1>함포와 받침대</h1></div>
+<div class="row"><span class="muted">스페인 갈레온 · 상갑판　</span>
+<button id="panorama"><img src="Gallery.png" alt="">갑판 전경 ↗</button></div>
+</header>
+<main>
+<article>
+<figure class="single">
+<img id="right" alt=""><img id="left" alt="">
+<b id="a"></b><b id="b"></b><div class="rail"></div>
+<input id="wipe" type="range" min="0" max="100" value="50" aria-label="왼쪽 이미지가 보이는 비율">
+</figure>
+<div class="split">
+  <div class="row" aria-live="polite"><span class="tag" id="num"></span><h2 id="title"></h2></div>
+  <div class="row arrows"><a id="full" target="_blank">원본 보기 ↗</a>
+  <button id="prev" aria-label="이전 모델">←</button><button id="next" aria-label="다음 모델">→</button></div>
+</div>
+<p id="byline" class="muted"><span id="detail"></span>　<span id="id"></span></p>
+<div class="tools">
+<button data-view="Aboard">갑판 배치</button><button data-view="Unity">Unity</button><button data-view="Plates">단독 모델</button>
+<span class="rule"></span>
+<button id="clearSlot">비우기</button><button id="empty">배치 전후</button><button id="engine">Blender · Unity 비교</button><button id="pin">비교 기준 고정</button>
+</div>
+<p id="tip" class="hint"></p>
+</article>
+<aside>
+  <div class="split"><h2>모델 선택</h2><span id="count" class="muted"></span></div>
+  <input type="search" id="search" placeholder="이름 · 받침대 · ID 검색" aria-label="모델 검색">
+  <div id="tabs"></div>
+  <div class="list"><nav aria-label="함포 목록"></nav><div id="none" hidden>일치하는 모형이 없습니다. <button id="reset">초기화</button></div></div>
+  <p class="muted">↑ ↓ 모델 이동　·　← → 비교선 이동　·　Esc 비교 해제</p>
+</aside>
+</main>
+<footer><div class="row"><a href="gallery.html">전체 썸네일과 나란히 보기 ↗</a></div>
+<span>Blender 5.1.2　·　Unity 6000.6.8f1 URP 에디터　·　D3D11</span></footer>
+<dialog><div class="split"><h2>스페인 갈레온 상갑판</h2><button id="close" aria-label="닫기">닫기　×</button></div>
+<img id="deck" alt="배치 예시"><div class="row" id="angles"></div></dialog>
+<script>
+const rows=[{"id":"DA01_PortPiece","label":"포트 피스 / 머더러","region":"서유럽","stand":"가교형","tris":9384,"far":428},{"id":"DA02_Swivel","label":"스위블 건 (선회포)","region":"서유럽","stand":"기둥형","tris":9652,"far":404},{"id":"DA03_Robinet","label":"로비넷","region":"서유럽","stand":"기둥형","tris":10036,"far":404},{"id":"DA04_Falconet","label":"팔코넷","region":"서유럽","stand":"차륜형","tris":13504,"far":548},{"id":"DA05_Falcon","label":"팔콘","region":"서유럽","stand":"차륜형","tris":13888,"far":548},{"id":"DA06_Minion","label":"미니언","region":"서유럽","stand":"차륜형","tris":13888,"far":548},{"id":"DA07_Saker","label":"세이커","region":"서유럽","stand":"차륜형","tris":13432,"far":548},{"id":"DA08_DemiCulverin","label":"데미 컬버린","region":"서유럽","stand":"계단식 차륜형","tris":14024,"far":572},{"id":"DA09_Culverin","label":"컬버린","region":"서유럽","stand":"계단식 차륜형","tris":14072,"far":572},{"id":"DA10_BastardCulverin","label":"바스타드 컬버린","region":"서유럽","stand":"계단식 차륜형","tris":13592,"far":572},{"id":"DA11_Pedrero","label":"페리에로 (석탄포)","region":"서유럽","stand":"곡선형","tris":9984,"far":444},{"id":"DA12_DemiCannon","label":"데미 캐논","region":"서유럽","stand":"계단식 차륜형","tris":14000,"far":572},{"id":"DA13_FullCannon","label":"캐논 (풀 캐논)","region":"서유럽","stand":"계단식 차륜형","tris":13640,"far":572},{"id":"DA14_CannonRoyal","label":"캐논 로열","region":"서유럽","stand":"계단식 차륜형","tris":15476,"far":572},{"id":"DA15_Long04_06","label":"4파운드 / 6파운드 롱 건","region":"서유럽","stand":"차륜형","tris":11380,"far":548},{"id":"DA16_Long09","label":"9파운드 롱 건","region":"서유럽","stand":"차륜형","tris":11380,"far":548},{"id":"DA17_Long12","label":"12파운드 롱 건","region":"서유럽","stand":"차륜형","tris":11428,"far":548},{"id":"DA18_Long18","label":"18파운드 롱 건","region":"서유럽","stand":"계단식 차륜형","tris":11428,"far":572},{"id":"DA19_Long24","label":"24파운드 롱 건","region":"서유럽","stand":"계단식 차륜형","tris":11564,"far":572},{"id":"DA20_Long32","label":"32파운드 롱 건","region":"서유럽","stand":"계단식 차륜형","tris":11540,"far":572},{"id":"DA21_Long36_42","label":"36파운드 / 42파운드 롱 건","region":"서유럽","stand":"계단식 차륜형","tris":11732,"far":572},{"id":"DA22_CarronadeS","label":"카로네이드 (경·중형)","region":"서유럽","stand":"평상형","tris":8128,"far":412},{"id":"DA23_CarronadeL","label":"카로네이드 (대형)","region":"서유럽","stand":"평상형","tris":8176,"far":412},{"id":"DA24_SeaMortar","label":"함재 박격포 (씨 모타)","region":"서유럽","stand":"팔각형","tris":9236,"far":348},{"id":"DA25_Basilisk","label":"바실리스크","region":"오스만 제국","stand":"장식 썰매형","tris":12632,"far":444},{"id":"DA26_Sahi","label":"사히 / 다르다넬스 포","region":"오스만 제국","stand":"장식 썰매형","tris":13356,"far":444},{"id":"DA27_Kolomburna","label":"콜롬부르나","region":"오스만 제국","stand":"곡선형","tris":12632,"far":444},{"id":"DA28_Seungja","label":"승자총통 / 별황자총통","region":"동아시아","stand":"기둥형","tris":9024,"far":404},{"id":"DA29_Hwangja","label":"황자총통 / 현자총통","region":"동아시아","stand":"목가대형","tris":10416,"far":428},{"id":"DA30_Jija","label":"지자총통 / 천자총통","region":"동아시아","stand":"목가대형","tris":10416,"far":428},{"id":"DA31_Bullinggi","label":"불랑기포 (1~5호)","region":"동아시아","stand":"가교형","tris":9384,"far":428},{"id":"DA32_Hongyi","label":"홍이포 (대·중·소)","region":"동아시아","stand":"곡선형","tris":13632,"far":444},{"id":"DA33_Ozutsu","label":"오즈쓰 (대통)","region":"동아시아","stand":"가교형","tris":3660,"far":356},{"id":"DA34_Kunikuzushi","label":"쿠니쿠즈시 (국붕)","region":"동아시아","stand":"목가대형","tris":4348,"far":356}];
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const fig=$('figure'), wipe=$('#wipe'), search=$('#search'), modal=$('dialog');
+let row=rows.find(r=>'#'+r.id===location.hash)||rows[13]||rows[0], view='Aboard', mode='', fixed=null, region='', list;
+const short=['포트 피스','스위블 건','로비넷','팔코넷','팔콘','미니언','세이커','데미 컬버린','컬버린','바스타드 컬버린','페리에로','데미 캐논','풀 캐논','캐논 로열','4·6파운드 롱 건','9파운드 롱 건','12파운드 롱 건','18파운드 롱 건','24파운드 롱 건','32파운드 롱 건','36·42파운드 롱 건','카로네이드 경·중','카로네이드 대형','함재 박격포','바실리스크','사히','콜롬부르나','승자·별황자총통','황자·현자총통','지자·천자총통','불랑기포','홍이포','오즈쓰','쿠니쿠즈시'];
+function add(where,label,fn){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(where).append(b);return b;
+}
+function select(b,value){b.setAttribute('aria-pressed',String(value))}
+const areas=['',...new Set(rows.map(r=>r.region))];
+const tabs=areas.map(area=>add('#tabs',area||'전체',()=>{region=area;filter()}));
+const norm=s=>s.toLowerCase().replace(/[\s_·/()-]/g,'');
+rows.forEach((r,i)=>{
+ r.no=String(i+1).padStart(2,'0');
+ r.key=norm([r.label,r.id,r.stand,r.region,short[i]].join(' '));
+ r.button=add('nav',short[i],()=>{
+   if(mode==='clearSlot')mode='';
+   show(r);
+   if(innerWidth<=1000&&fig.getBoundingClientRect().top<0)fig.scrollIntoView({block:'start'});
+ });
+ r.button.title=r.label;r.button.setAttribute('aria-label',r.label);
+ const n=document.createElement('span');n.textContent=r.no;r.button.prepend(n);
+});
+function filter(){
+ const q=norm(search.value);
+ list=rows.filter(r=>{
+   r.button.hidden=!!((region&&r.region!==region)||!r.key.includes(q));
+   return !r.button.hidden;
+ });
+ tabs.forEach((t,i)=>select(t,areas[i]===region));
+ $('#count').textContent=list.length+' / '+rows.length+'종';
+ $('#none').hidden=!!list.length;
+ $('nav').hidden=!list.length;
+ $('#prev').disabled=$('#next').disabled=list.length<2;
+ show(list.includes(row)||!list.length?row:list[0]);
+}
+function updateCut(){fig.style.setProperty('--cut',wipe.value+'%')}
+wipe.oninput=updateCut;
+function pair(left,right,caption1,caption2){
+ fig.classList.toggle('single',!left);
+ fig.classList.toggle('studio',view==='Plates');
+ $('#right').src=right;$('#right').alt=row.label+' '+caption2;
+ $('#full').href=right;
+ if(left){$('#left').src=left;$('#left').alt=caption1}
+ $('#a').textContent=caption1;$('#b').textContent=caption2;
+}
+const imagePath=(dir,r)=>dir+'/'+(r?r.id:'Empty')+'.jpg';
+function show(r){
+ if(r!==row&&mode==='clearSlot')mode='';
+ row=r;
+ for(const t of rows){
+   select(t.button,t===row&&mode!=='clearSlot');
+   t.button.dataset.pin=String(t===fixed);
+ }
+ const nav=$('nav'),b=row.button;
+ if(!b.hidden&&nav.scrollHeight>nav.clientHeight){
+   if(b.offsetTop<nav.scrollTop)nav.scrollTop=b.offsetTop;
+   if(b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=b.offsetTop+b.offsetHeight-nav.clientHeight;
+ }
+ $('#title').textContent=row.label;$('#num').textContent=row.no;
+ $('#detail').textContent=row.region+'　·　'+row.stand+'　·　삼각형 '+row.tris.toLocaleString('ko-KR')+'개 / 원거리 '+row.far.toLocaleString('ko-KR')+'개';
+ $('#id').textContent=row.id;
+ const label={Aboard:'Blender · 갑판',Unity:'Unity · URP',Plates:'단독 모델'}[view];
+ let tip=view==='Plates'?'개별 모델은 화면 크기에 맞춰 확대했습니다.':'스페인 갈레온 좌현의 같은 자리에서 촬영했습니다.';
+ if(mode==='clearSlot'){
+   pair('',imagePath(view,null),'',label);
+   $('#right').alt='받침대와 모델을 뺀 갑판 바닥판';
+   $('#title').textContent='빈 마운트';$('#num').textContent='00';
+   $('#detail').textContent='스페인 갈레온　·　좌현 04';$('#id').textContent='';
+   tip='선체의 바닥판만 남았습니다. 목록에서 새 모델을 선택하거나 이전 모델을 복원하세요.';
+ }else if(mode==='engine'){
+   pair(imagePath('Aboard',row),imagePath('Unity',row),'Blender','Unity · URP');
+   tip='비교선을 드래그하세요. 카메라 구도는 같고 조명과 렌더러는 다릅니다.';
+ }else if(mode==='empty'){
+   pair(imagePath(view,null),imagePath(view,row),'배치 전','배치 후');
+   tip='비교선을 드래그하면 선체에 붙은 바닥판과 새 받침대를 구분해 볼 수 있습니다.';
+ }else if(fixed&&fixed!==row){
+   pair(imagePath(view,fixed),imagePath(view,row),fixed.label,row.label);
+   tip='왼쪽은 고정한 모델입니다. 오른쪽 모델을 목록에서 바꾸거나 비교선을 움직여 보세요.';
+ }else{
+   pair('',imagePath(view,row),'',label);
+   if(fixed)tip=fixed.label+' 모델을 고정했습니다. 목록에서 다른 모델을 고르세요.';
+ }
+ $('#tip').textContent=tip;
+ all('[data-view]').forEach(b=>select(b,mode!=='engine'&&b.dataset.view===view));
+ for(const name of actions)select($('#'+name),mode===name);
+ $('#clearSlot').textContent=mode==='clearSlot'?'복원':'비우기';
+ $('#pin').textContent=fixed?'고정 해제':'비교 기준 고정';
+}
+function move(step){
+ if(!list.length)return;
+ const i=list.indexOf(row);
+ show(list[(i+step+list.length)%list.length]);
+}
+function compare(name){
+ mode=name===mode?'':name;
+ fixed=mode==='pin'?row:null;
+ if(mode&&view==='Plates')view='Aboard';
+ wipe.value=50;updateCut();show(row);
+}
+const actions=['clearSlot','empty','engine','pin'];
+for(const name of actions)$('#'+name).onclick=()=>compare(name);
+all('[data-view]').forEach(b=>b.onclick=()=>{
+ view=b.dataset.view;
+ if(mode==='engine'||view==='Plates'){mode='';fixed=null}
+ show(row);
+});
+$('#reset').onclick=()=>{region='';search.value='';filter()};
+search.oninput=filter;
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target===search){
+   if(e.key==='Enter'&&list.length){search.blur();show(list[0])}
+   return;
+ }
+ if(e.key==='Escape'){compare('');return}
+ if(e.key==='/'){e.preventDefault();search.focus();return}
+ if(['ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();move(e.key==='ArrowUp'?-1:1);return;
+ }
+ if(!fig.classList.contains('single')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();wipe.value=Number(wipe.value)+(e.key==='ArrowLeft'?-3:3);updateCut();
+ }
+});
+function angle(i){
+ const [file,text]=angles[i];$('#deck').src=file+'.png';$('#deck').alt=text;
+ all('#angles button').forEach((b,n)=>select(b,n===i));
+}
+const angles=[['Gallery','갑판 전경'],['AlongDeck','좌현'],['Starboard','우현'],['Detail','받침대 상세'],['UnityDeck','Unity 좌현'],['UnityDetail','Unity 우현']];
+angles.forEach((entry,i)=>add('#angles',entry[1],()=>angle(i)));
+$('#panorama').onclick=()=>{angle(0);modal.showModal()};
+$('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+filter();
+</script>
+</html>

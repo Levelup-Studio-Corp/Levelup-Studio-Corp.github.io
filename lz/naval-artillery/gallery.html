@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>함포와 받침대 · EarthTest 선박 미술 도감</title>
+<style>
+:root{--ink:#152e39;--soft:#536462;--paper:#faf8f2;--rule:#cdcac0;--seal:#924024;--serif:"Batang","바탕","AppleMyungjo",serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:1730px;padding:0 4vw 6vh;background:var(--paper);color:var(--ink);word-break:keep-all;font:14px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+button,input,select{min-width:0;background:transparent;color:inherit;font:inherit;border:0;border-radius:0;padding:0}
+button,select{cursor:pointer}button:hover:not(:disabled){color:var(--seal)}button:disabled{cursor:default;opacity:.3}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+header,nav,.line,.caption,.toolbar,footer{display:flex;align-items:center;gap:14px}
+header{padding:32px 0 22px;justify-content:space-between;border-bottom:2px solid var(--ink)}
+header small{font:600 11px Georgia,serif;letter-spacing:.23em;color:var(--seal)}
+h1,h2{margin:0;font-family:var(--serif);line-height:1.3;letter-spacing:-.045em}
+h1{font-size:clamp(27px,3vw,42px);margin-top:4px}
+header svg{color:var(--seal);width:64px}
+header p{text-align:right;color:var(--soft);margin:0;font-size:13px}
+header strong{display:block;color:var(--ink);font-size:16px}
+nav{position:sticky;top:0;z-index:1;background:var(--paper);padding:13px 0;border-bottom:1px solid var(--rule);font-size:13px;flex-wrap:wrap}
+select,input{padding:7px 8px;border:1px solid var(--rule);max-width:100%}
+input{width:min(22vw,275px);margin-left:auto}input::placeholder{color:var(--soft)}
+#count{font-variant-numeric:tabular-nums;font-weight:bold}#clear,#release{color:var(--seal);text-decoration:underline;text-underline-offset:4px}
+#pinned{width:100%;display:flex;gap:12px;align-items:center}#pinned b{color:var(--seal)}#release{margin-left:auto;flex:none}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 1.8vw;margin:24px 0}
+article{position:relative;border-bottom:1px solid var(--rule);padding-bottom:13px}
+.open{width:100%;display:block;text-align:left;cursor:zoom-in}
+img{display:block;width:100%;background:#eeeae2}
+.open img{aspect-ratio:900/640;object-fit:contain}
+.open:hover img,article.marked img{outline:2px solid var(--seal);outline-offset:-2px}
+.caption{align-items:baseline;gap:10px;margin:12px 0 6px}
+.number{color:var(--seal);font:italic 17px Georgia,serif}
+.caption strong{font-size:clamp(15px,1.13vw,19px);letter-spacing:-.045em;line-height:1.4}
+.meta,footer{color:var(--soft);font-size:13px}.line{justify-content:space-between;gap:8px}
+.pin{flex:none;font-size:13px;padding:2px 5px}.pin::before{content:"＋ ";color:var(--seal)}
+.marked .pin{color:var(--seal)}.marked .pin::before{content:"✓ "}
+#empty{text-align:center;padding:12vh 0;color:var(--soft)}
+footer{padding:8px 0;justify-content:space-between;flex-wrap:wrap}
+dialog{width:min(94vw,946px);max-width:96vw;max-height:94dvh;border:0;color:var(--ink);background:var(--paper);padding:0 22px 20px}
+dialog::backdrop{background:#0b1d26ce}body:has(dialog[open]){overflow:hidden}
+.toolbar{height:58px;gap:10px}.toolbar b{margin-right:auto}.toolbar button{min-width:38px;height:38px;font-size:22px}
+#view{display:grid;gap:20px}.pair{width:min(96vw,1864px)}.pair #view{grid-template-columns:1fr 1fr}
+figure{margin:0;min-width:0}figure img{max-height:calc(92dvh - 190px);object-fit:contain}
+h2{font-size:clamp(18px,1.55vw,26px)}
+code{display:block;font:14px/1.5 Consolas,monospace;color:var(--seal);user-select:all;overflow-wrap:anywhere}
+@media(max-width:1140px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 3vw}nav{gap:10px}header svg{width:49px}header p{display:none}}
+@media(max-width:660px){
+  header{padding:18px 0}nav{font-size:12px;gap:8px}select{flex:1;max-width:35%}
+  input{order:1;width:100%}#pinned{order:2}#pinned span{display:none}
+  .meta,.pin{font-size:12px}.caption{gap:6px}.caption strong{font-size:14px}.number{font-size:14px}
+  dialog{padding:0 12px 14px}.pair #view{grid-template-columns:1fr}.pair img{max-height:calc(44dvh - 105px)}
+  .toolbar{height:46px}#view{gap:12px}code{font-size:12px}
+}
+@media(max-width:410px){main{grid-template-columns:1fr}nav{position:static}header small{letter-spacing:.12em}}
+</style>
+<header>
+  <div class="line">
+    <svg viewBox="-40 -40 80 80" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle r="29"/><circle r="25" stroke-dasharray="1 3.91"/>
+      <path d="M-20-20 0-5 20-20 5 0 20 20 0 5-20 20-5 0Z"/>
+      <path fill="var(--paper)" d="M0-39 7-7 36 0 7 7 0 39-7 7-36 0-7-7Z"/>
+      <path fill="currentColor" d="M0-39V0L-7-7ZM36 0H0L7-7ZM0 39V0L7 7ZM-36 0H0L-7 7Z"/>
+      <circle r="3" fill="var(--paper)"/>
+    </svg>
+    <div><small>EARTH TEST &nbsp; / &nbsp; DECK ART</small><h1>함포와 받침대</h1></div>
+  </div>
+  <p><strong>선박 미술 도감</strong><a href="index.html" style="color:var(--seal)">갑판 비교 갤러리 ↗</a></p>
+</header>
+<nav aria-label="모형 찾기">
+  <span id="count" role="status"></span>
+  <select id="region" aria-label="문화권"><option value="">모든 문화권</option></select>
+  <select id="stand" aria-label="받침대"><option value="">모든 받침대</option></select>
+  <button id="clear">초기화</button>
+  <input id="search" type="search" placeholder="이름 · 모델 ID 검색" aria-label="이름 또는 모델 ID 검색">
+  <div id="pinned" hidden><b></b><span>다른 모형을 선택하면 나란히 볼 수 있습니다.</span><button id="release">비교 해제</button></div>
+</nav>
+<main></main>
+<p id="empty" hidden>조건에 맞는 모형이 없습니다.</p>
+<footer><span>게임용 장식 모형 · 그림마다 표시 배율이 다를 수 있습니다.</span><span>← → 이동　 / 검색　 Esc 닫기</span></footer>
+<template id="item"><article>
+  <button class="open"><img loading="lazy" alt=""><span class="caption"><i class="number"></i><strong></strong></span></button>
+  <div class="line"><span class="meta"></span><button class="pin"></button></div>
+</article></template>
+<dialog aria-label="모형 상세">
+  <div class="toolbar"><b></b><button id="prev" aria-label="이전 모형">←</button><button id="next" aria-label="다음 모형">→</button><button id="close" aria-label="닫기" autofocus>×</button></div>
+  <div id="view" aria-live="polite"></div>
+</dialog>
+<template id="detail"><figure><img alt=""><figcaption>
+  <div class="caption"><i class="number"></i><h2></h2></div>
+  <div class="meta"></div><code title="Blender 모델 · Unity 프리팹 ID"></code>
+</figcaption></figure></template>
+<script>
+const rows=[{"id": "DA01_PortPiece", "label": "포트 피스 / 머더러", "region": "서유럽", "stand": "가교형", "tris": 9384, "far": 428, "src": "Plates/DA01_PortPiece.jpg"}, {"id": "DA02_Swivel", "label": "스위블 건 (선회포)", "region": "서유럽", "stand": "기둥형", "tris": 9652, "far": 404, "src": "Plates/DA02_Swivel.jpg"}, {"id": "DA03_Robinet", "label": "로비넷", "region": "서유럽", "stand": "기둥형", "tris": 10036, "far": 404, "src": "Plates/DA03_Robinet.jpg"}, {"id": "DA04_Falconet", "label": "팔코넷", "region": "서유럽", "stand": "차륜형", "tris": 13504, "far": 548, "src": "Plates/DA04_Falconet.jpg"}, {"id": "DA05_Falcon", "label": "팔콘", "region": "서유럽", "stand": "차륜형", "tris": 13888, "far": 548, "src": "Plates/DA05_Falcon.jpg"}, {"id": "DA06_Minion", "label": "미니언", "region": "서유럽", "stand": "차륜형", "tris": 13888, "far": 548, "src": "Plates/DA06_Minion.jpg"}, {"id": "DA07_Saker", "label": "세이커", "region": "서유럽", "stand": "차륜형", "tris": 13432, "far": 548, "src": "Plates/DA07_Saker.jpg"}, {"id": "DA08_DemiCulverin", "label": "데미 컬버린", "region": "서유럽", "stand": "계단식 차륜형", "tris": 14024, "far": 572, "src": "Plates/DA08_DemiCulverin.jpg"}, {"id": "DA09_Culverin", "label": "컬버린", "region": "서유럽", "stand": "계단식 차륜형", "tris": 14072, "far": 572, "src": "Plates/DA09_Culverin.jpg"}, {"id": "DA10_BastardCulverin", "label": "바스타드 컬버린", "region": "서유럽", "stand": "계단식 차륜형", "tris": 13592, "far": 572, "src": "Plates/DA10_BastardCulverin.jpg"}, {"id": "DA11_Pedrero", "label": "페리에로 (석탄포)", "region": "서유럽", "stand": "곡선형", "tris": 9984, "far": 444, "src": "Plates/DA11_Pedrero.jpg"}, {"id": "DA12_DemiCannon", "label": "데미 캐논", "region": "서유럽", "stand": "계단식 차륜형", "tris": 14000, "far": 572, "src": "Plates/DA12_DemiCannon.jpg"}, {"id": "DA13_FullCannon", "label": "캐논 (풀 캐논)", "region": "서유럽", "stand": "계단식 차륜형", "tris": 13640, "far": 572, "src": "Plates/DA13_FullCannon.jpg"}, {"id": "DA14_CannonRoyal", "label": "캐논 로열", "region": "서유럽", "stand": "계단식 차륜형", "tris": 15476, "far": 572, "src": "Plates/DA14_CannonRoyal.jpg"}, {"id": "DA15_Long04_06", "label": "4파운드 / 6파운드 롱 건", "region": "서유럽", "stand": "차륜형", "tris": 11380, "far": 548, "src": "Plates/DA15_Long04_06.jpg"}, {"id": "DA16_Long09", "label": "9파운드 롱 건", "region": "서유럽", "stand": "차륜형", "tris": 11380, "far": 548, "src": "Plates/DA16_Long09.jpg"}, {"id": "DA17_Long12", "label": "12파운드 롱 건", "region": "서유럽", "stand": "차륜형", "tris": 11428, "far": 548, "src": "Plates/DA17_Long12.jpg"}, {"id": "DA18_Long18", "label": "18파운드 롱 건", "region": "서유럽", "stand": "계단식 차륜형", "tris": 11428, "far": 572, "src": "Plates/DA18_Long18.jpg"}, {"id": "DA19_Long24", "label": "24파운드 롱 건", "region": "서유럽", "stand": "계단식 차륜형", "tris": 11564, "far": 572, "src": "Plates/DA19_Long24.jpg"}, {"id": "DA20_Long32", "label": "32파운드 롱 건", "region": "서유럽", "stand": "계단식 차륜형", "tris": 11540, "far": 572, "src": "Plates/DA20_Long32.jpg"}, {"id": "DA21_Long36_42", "label": "36파운드 / 42파운드 롱 건", "region": "서유럽", "stand": "계단식 차륜형", "tris": 11732, "far": 572, "src": "Plates/DA21_Long36_42.jpg"}, {"id": "DA22_CarronadeS", "label": "카로네이드 (경·중형)", "region": "서유럽", "stand": "평상형", "tris": 8128, "far": 412, "src": "Plates/DA22_CarronadeS.jpg"}, {"id": "DA23_CarronadeL", "label": "카로네이드 (대형)", "region": "서유럽", "stand": "평상형", "tris": 8176, "far": 412, "src": "Plates/DA23_CarronadeL.jpg"}, {"id": "DA24_SeaMortar", "label": "함재 박격포 (씨 모타)", "region": "서유럽", "stand": "팔각형", "tris": 9236, "far": 348, "src": "Plates/DA24_SeaMortar.jpg"}, {"id": "DA25_Basilisk", "label": "바실리스크", "region": "오스만 제국", "stand": "장식 썰매형", "tris": 12632, "far": 444, "src": "Plates/DA25_Basilisk.jpg"}, {"id": "DA26_Sahi", "label": "사히 / 다르다넬스 포", "region": "오스만 제국", "stand": "장식 썰매형", "tris": 13356, "far": 444, "src": "Plates/DA26_Sahi.jpg"}, {"id": "DA27_Kolomburna", "label": "콜롬부르나", "region": "오스만 제국", "stand": "곡선형", "tris": 12632, "far": 444, "src": "Plates/DA27_Kolomburna.jpg"}, {"id": "DA28_Seungja", "label": "승자총통 / 별황자총통", "region": "동아시아", "stand": "기둥형", "tris": 9024, "far": 404, "src": "Plates/DA28_Seungja.jpg"}, {"id": "DA29_Hwangja", "label": "황자총통 / 현자총통", "region": "동아시아", "stand": "목가대형", "tris": 10416, "far": 428, "src": "Plates/DA29_Hwangja.jpg"}, {"id": "DA30_Jija", "label": "지자총통 / 천자총통", "region": "동아시아", "stand": "목가대형", "tris": 10416, "far": 428, "src": "Plates/DA30_Jija.jpg"}, {"id": "DA31_Bullinggi", "label": "불랑기포 (1~5호)", "region": "동아시아", "stand": "가교형", "tris": 9384, "far": 428, "src": "Plates/DA31_Bullinggi.jpg"}, {"id": "DA32_Hongyi", "label": "홍이포 (대·중·소)", "region": "동아시아", "stand": "곡선형", "tris": 13632, "far": 444, "src": "Plates/DA32_Hongyi.jpg"}, {"id": "DA33_Ozutsu", "label": "오즈쓰 (대통)", "region": "동아시아", "stand": "가교형", "tris": 3660, "far": 356, "src": "Plates/DA33_Ozutsu.jpg"}, {"id": "DA34_Kunikuzushi", "label": "쿠니쿠즈시 (국붕)", "region": "동아시아", "stand": "목가대형", "tris": 4348, "far": 356, "src": "Plates/DA34_Kunikuzushi.jpg"}];
+const $=s=>document.querySelector(s);
+const modal=$('dialog'), search=$('#search'), region=$('#region'), stand=$('#stand');
+const normalize=s=>s.toLowerCase().replace(/[\s_-]/g,'');
+let filtered, pinned=null, current;
+for(const [field,select] of [['region',region],['stand',stand]]){
+  for(const value of new Set(rows.map(r=>r[field])))select.add(new Option(value,value));
+}
+function plate(row,detail=false){
+  const el=$(detail?'#detail':'#item').content.firstElementChild.cloneNode(true);
+  el.querySelector('img').src=row.src;
+  el.querySelector('.number').textContent=String(rows.indexOf(row)+1).padStart(2,'0');
+  el.querySelector(detail?'h2':'strong').textContent=row.label;
+  el.querySelector('.meta').textContent=row.region+' · '+row.stand+(detail?' · 삼각형 '+row.tris.toLocaleString('ko-KR')+'개':'');
+  if(detail)el.querySelector('code').textContent=row.id;
+  return el;
+}
+function pin(row){
+  pinned=row;
+  $('#pinned').hidden=!row;
+  $('#pinned b').textContent=row?'비교 기준 · '+row.label:'';
+  for(const r of rows){
+    const chosen=r===pinned, button=r.card.querySelector('.pin');
+    r.card.classList.toggle('marked',chosen);
+    button.textContent=chosen?'해제':pinned?'나란히 보기':'비교';
+    button.setAttribute('aria-label',r.label+' '+button.textContent);
+    button.setAttribute('aria-pressed',chosen);
+  }
+}
+function filter(){
+  const q=normalize(search.value);
+  filtered=rows.filter(r=>{
+    const match=(!region.value||r.region===region.value)&&(!stand.value||r.stand===stand.value)&&r.key.includes(q);
+    r.card.hidden=!match;
+    return match;
+  });
+  $('#count').textContent=filtered.length===rows.length?'전체 '+rows.length+'점':filtered.length+' / '+rows.length+'점';
+  $('#empty').hidden=filtered.length>0;
+}
+function show(row){
+  current=row;
+  const pair=pinned&&pinned!==row;
+  const list=pair?[pinned,row]:[row];
+  modal.classList.toggle('pair',!!pair);
+  $('.toolbar b').textContent=pair?'나란히 보기':'상세 보기';
+  $('#view').replaceChildren(...list.map(r=>plate(r,true)));
+  $('#prev').disabled=$('#next').disabled=filtered.every(r=>list.includes(r));
+  if(!modal.open)modal.showModal();
+}
+function move(direction){
+  const list=filtered.filter(r=>r!==pinned||current===pinned);
+  const i=list.indexOf(current);
+  if(list.length>1)show(list[(i+direction+list.length)%list.length]);
+}
+for(const r of rows){
+  r.key=normalize([r.label,r.id,r.region,r.stand].join(' '));
+  r.card=plate(r);
+  r.card.querySelector('.open').onclick=()=>show(r);
+  r.card.querySelector('.pin').onclick=()=>pinned&&pinned!==r?show(r):pin(pinned?null:r);
+  $('main').append(r.card);
+}
+$('#release').onclick=()=>pin(null);
+$('#clear').onclick=()=>{region.value=stand.value=search.value='';pin(null);filter()};
+search.oninput=region.onchange=stand.onchange=filter;
+search.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&filtered.length)show(filtered[0])};
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+$('#close').onclick=()=>modal.close();
+modal.onclick=e=>{
+  if(e.target!==modal)return;
+  const box=modal.getBoundingClientRect();
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)modal.close();
+};
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return;
+  if(e.key==='/'&&!modal.open){e.preventDefault();search.focus();return}
+  if(e.key==='Escape'&&!modal.open){pin(null);return}
+  const step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+  if(!step||!filtered.length)return;
+  e.preventDefault();
+  if(modal.open)return move(step);
+  const i=filtered.findIndex(r=>r.card.contains(e.target));
+  const index=i<0?(step>0?0:filtered.length-1):(i+step+filtered.length)%filtered.length;
+  filtered[index].card.querySelector('.open').focus();
+});
+pin(null);
+filter();
+</script>
+</html>
