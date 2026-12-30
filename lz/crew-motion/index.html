@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선원 동작 도감 · DECKHAND 03</title>
+<style>
+:root{color-scheme:dark;--ink:#f0ece4;--muted:#a3b1b7;--rule:#303a41;--gold:#edbc80;--sea:#8ad6c4;--panel:#191f24;--page:#101519}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0 auto;padding:0 4vw;max-width:1510px;background:var(--page);color:var(--ink);font:14px/1.5 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit;background:none;border:none;margin:0;min-width:0}
+button,select,input[type=range]{cursor:pointer}
+button:hover,select:hover{background:#263038}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+header,section,nav,.bar,.row,.badge,.steps,.arrows,.nav{display:flex;align-items:center;gap:12px}
+header{height:86px;border-bottom:1px solid var(--rule);justify-content:space-between}
+header svg{color:var(--gold);width:42px}
+small,.mono,code,time{font:12px/1.35 Consolas,"Courier New",monospace;letter-spacing:.025em}
+small{letter-spacing:.17em;font-size:11px;color:var(--gold)}
+h1,h2{margin:0;line-height:1.25;letter-spacing:-.04em}h1{font-size:20px}h2{font-size:25px}
+.dim,code,time,footer,nav{color:var(--muted)}
+main{display:grid;grid-template-columns:clamp(315px,29vw,390px) 1fr;gap:3vw;margin:24px 0}
+aside,article{height:max(625px,calc(100dvh - 136px));min-width:0;display:flex;flex-direction:column}
+aside{border-right:1px solid var(--rule);padding-right:1.6vw;gap:12px}
+#query,select,.arrows button{border:1px solid #364249;border-radius:7px;background-color:#151c21;padding:9px 10px}
+#query{width:100%}select{flex:1;color:var(--ink)}
+.bar,nav{justify-content:space-between}nav{font-size:13px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+#clear{padding:3px 8px;color:var(--gold)}
+#list{overflow:auto;scrollbar-width:thin;scrollbar-color:#40515b transparent;padding-right:5px}
+.row{width:100%;padding:11px 8px;text-align:left;border-bottom:1px solid #273036;border-radius:6px}
+.row b,.row code{display:block}.row code{margin-top:3px}
+.row i{color:#86979e;font-style:normal}
+.row span:last-child{margin-left:auto;font-size:12px}
+.row[aria-current=true]{background:#322d28;box-shadow:inset 3px 0 var(--gold)}
+.row[aria-current=true] b,.row[aria-current=true] i{color:var(--gold)}
+.loop{color:var(--sea)}.label{border-radius:5px;padding:3px 8px;background:#263038;font-size:12px}
+article{gap:14px}.arrows{gap:6px}.arrows button{padding:7px 14px;font-size:17px}
+#key{font-size:14px;color:var(--gold)}.titles{flex-wrap:wrap;gap:6px 15px}
+.stage{position:relative;flex:1;min-height:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--panel)}
+#hero,#movie{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+#movie{cursor:pointer}
+.stage span{position:absolute;top:16px;left:18px;color:var(--muted);pointer-events:none}#num{left:auto;right:18px;color:var(--gold)}
+.controls{gap:7px}.controls button{padding:6px 10px;background:#222c31;border-radius:7px;white-space:nowrap;font-size:13px}
+.controls button:hover{background:#344148}#play{min-width:78px;background:var(--gold);color:#171d21;font-weight:600}
+#repeat[aria-pressed=true]{background:#203a37;color:var(--sea)}
+#rail{width:100%;accent-color:var(--gold);flex:1}
+.steps{gap:9px}.steps button{position:relative;flex:1;padding:0;background:var(--panel);border-radius:8px;border:1px solid var(--rule);overflow:hidden}
+.steps img{display:block;width:100%;height:clamp(70px,12dvh,150px);object-fit:contain}
+.steps button[aria-current=true],.steps button:hover{border-color:var(--gold)}
+.steps time{display:block;padding:4px;background:#141a1e}
+.steps button[aria-current=true] time{background:var(--gold);color:#161d21;font-weight:bold}
+footer{font-size:12px;text-align:center}#none{padding:14px 0}#stamp{min-width:100px;text-align:right}
+@media(max-width:860px){
+body{padding:0 3vw}header{height:70px}.hint{display:none}main{margin-top:14px;grid-template-columns:1fr;gap:24px}
+article{grid-row:1;height:clamp(500px,69dvh,720px);gap:10px}aside{border:0;padding:0;height:460px}
+h2{font-size:20px}.steps{gap:4px}.steps img{height:75px}.arrows button{padding:5px 11px}
+#key{font-size:12px}.steps time{font-size:11px}.stage span{top:10px;left:9px}#num{right:9px}
+.controls button{padding:6px;font-size:12px}.controls{gap:5px}#stamp{min-width:0}#play{min-width:68px}
+}
+@media(max-width:425px){
+.controls{flex-wrap:wrap}.controls #rail{order:5;flex-basis:100%}
+}
+</style>
+<header><section>
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+<circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="15" stroke-dasharray="1 3"/>
+<path d="M24 0l3 21 20 3-20 3-3 21-3-21L1 24l20-3z"/><path fill="currentColor" d="M24 2v22l-3-3zm0 44V24l3 3z"/>
+</svg><div><small>DECKHAND &nbsp; / &nbsp; 03</small><h1>선원 동작 도감</h1></div></section>
+<div class="dim"><span class="hint" id="summary"></span><span id="total"></span></div></header>
+<main>
+<aside>
+<input type="search" id="query" placeholder="동작 검색  ·  밧줄, Grab_L" aria-label="동작 검색">
+<div class="bar">
+<select id="group" aria-label="분류"><option value="">전체 분류</option></select>
+<select id="mode" aria-label="반복 방식"><option value="">전체 방식</option><option value="true">반복</option><option value="false">단발</option></select>
+</div>
+<nav><span id="results" role="status"></span><button id="clear">초기화</button></nav>
+<div id="list" aria-label="동작 목록"></div>
+<div class="dim" id="none" hidden>일치하는 동작이 없습니다. 검색어나 분류를 바꿔 보세요.</div>
+</aside>
+<article id="viewer" aria-label="선택한 동작">
+<div class="bar"><div><section class="titles"><h2 id="name"></h2><code id="key"></code></section>
+<section style="margin-top:9px"><span id="kind" class="dim"></span><span id="loop"></span><span id="duration"></span></section></div>
+<div class="arrows"><button id="prev" aria-label="이전 동작">↑</button><button id="next" aria-label="다음 동작">↓</button></div></div>
+<div class="stage"><img id="hero" alt=""><video id="movie" hidden muted playsinline preload="metadata"></video>
+<span id="angle" class="mono"></span><span class="mono" id="num"></span></div>
+<div class="bar controls">
+<button id="play" hidden>▶ 재생</button><button id="restart" hidden aria-label="처음부터 다시 재생">↺ 처음</button>
+<b id="samples">정지 샘플</b><input type="range" id="rail" min="0" max="4" step="1" aria-label="샘플 프레임">
+<span id="stamp" class="mono"></span><button id="repeat" hidden aria-pressed="false">↻ 반복</button></div>
+<div class="steps" id="strip" aria-label="정지 샘플 5장"></div>
+<footer><span id="help"></span><span class="hint"> &nbsp; ← → 샘플 &nbsp; ↑ ↓ 동작</span></footer>
+</article></main>
+<script type="application/json" id="data">[{"key":"Idle","cat":"기본 이동","label":"대기","loop":true,"frames":[[0,"media/00-0.png"],[37,"media/00-1.png"],[74,"media/00-2.png"],[111,"media/00-3.png"],[150,"media/00-4.png"]],"video":"media/00.mp4"},{"key":"Idle_LookAround","cat":"기본 이동","label":"주위 살피기","loop":true,"frames":[[0,"media/01-0.png"],[45,"media/01-1.png"],[90,"media/01-2.png"],[135,"media/01-3.png"],[180,"media/01-4.png"]],"video":"media/01.mp4"},{"key":"Walk","cat":"기본 이동","label":"걷기","loop":true,"frames":[[0,"media/02-0.png"],[7,"media/02-1.png"],[14,"media/02-2.png"],[21,"media/02-3.png"],[30,"media/02-4.png"]],"video":"media/02.mp4"},{"key":"Run","cat":"기본 이동","label":"달리기","loop":true,"frames":[[0,"media/03-0.png"],[5,"media/03-1.png"],[10,"media/03-2.png"],[15,"media/03-3.png"],[22,"media/03-4.png"]],"video":"media/03.mp4"},{"key":"Walk_Backward","cat":"기본 이동","label":"뒤로 걷기","loop":true,"frames":[[0,"media/04-0.png"],[7,"media/04-1.png"],[14,"media/04-2.png"],[21,"media/04-3.png"],[30,"media/04-4.png"]],"video":"media/04.mp4"},{"key":"Strafe_L","cat":"기본 이동","label":"왼쪽 옆걸음","loop":true,"frames":[[0,"media/05-0.png"],[7,"media/05-1.png"],[14,"media/05-2.png"],[21,"media/05-3.png"],[30,"media/05-4.png"]],"video":"media/05.mp4"},{"key":"Turn_L","cat":"기본 이동","label":"왼쪽으로 돌기","loop":false,"frames":[[0,"media/06-0.png"],[6,"media/06-1.png"],[12,"media/06-2.png"],[18,"media/06-3.png"],[24,"media/06-4.png"]],"video":"media/06.mp4"},{"key":"Strafe_R","cat":"기본 이동","label":"오른쪽 옆걸음","loop":true,"frames":[[0,"media/07-0.png"],[7,"media/07-1.png"],[14,"media/07-2.png"],[21,"media/07-3.png"],[30,"media/07-4.png"]],"video":"media/07.mp4"},{"key":"Turn_R","cat":"기본 이동","label":"오른쪽으로 돌기","loop":false,"frames":[[0,"media/08-0.png"],[6,"media/08-1.png"],[12,"media/08-2.png"],[18,"media/08-3.png"],[24,"media/08-4.png"]],"video":"media/08.mp4"},{"key":"Start","cat":"기본 이동","label":"출발","loop":false,"frames":[[0,"media/09-0.png"],[3,"media/09-1.png"],[6,"media/09-2.png"],[9,"media/09-3.png"],[15,"media/09-4.png"]],"video":"media/09.mp4"},{"key":"Stop","cat":"기본 이동","label":"정지","loop":false,"frames":[[0,"media/10-0.png"],[3,"media/10-1.png"],[6,"media/10-2.png"],[9,"media/10-3.png"],[15,"media/10-4.png"]],"video":"media/10.mp4"},{"key":"Deck_Idle","cat":"갑판 균형","label":"갑판 대기","loop":true,"frames":[[0,"media/11-0.png"],[36,"media/11-1.png"],[72,"media/11-2.png"],[108,"media/11-3.png"],[144,"media/11-4.png"]],"video":"media/11.mp4"},{"key":"Balance","cat":"갑판 균형","label":"너울에 균형 잡기","loop":true,"frames":[[0,"media/12-0.png"],[19,"media/12-1.png"],[38,"media/12-2.png"],[57,"media/12-3.png"],[78,"media/12-4.png"]],"video":"media/12.mp4"},{"key":"Brace","cat":"갑판 균형","label":"몸을 낮춰 버티기","loop":true,"frames":[[0,"media/13-0.png"],[13,"media/13-1.png"],[26,"media/13-2.png"],[39,"media/13-3.png"],[54,"media/13-4.png"]],"video":"media/13.mp4"},{"key":"Stumble_L","cat":"갑판 균형","label":"왼쪽으로 휘청이기","loop":false,"frames":[[0,"media/14-0.png"],[3,"media/14-1.png"],[6,"media/14-2.png"],[9,"media/14-3.png"],[12,"media/14-4.png"]],"video":"media/14.mp4"},{"key":"Slide_L","cat":"갑판 균형","label":"왼쪽으로 밀려나기","loop":true,"frames":[[0,"media/15-0.png"],[6,"media/15-1.png"],[12,"media/15-2.png"],[18,"media/15-3.png"],[24,"media/15-4.png"]],"video":"media/15.mp4"},{"key":"Stumble_R","cat":"갑판 균형","label":"오른쪽으로 휘청이기","loop":false,"frames":[[0,"media/16-0.png"],[3,"media/16-1.png"],[6,"media/16-2.png"],[9,"media/16-3.png"],[12,"media/16-4.png"]],"video":"media/16.mp4"},{"key":"Slide_R","cat":"갑판 균형","label":"오른쪽으로 밀려나기","loop":true,"frames":[[0,"media/17-0.png"],[6,"media/17-1.png"],[12,"media/17-2.png"],[18,"media/17-3.png"],[24,"media/17-4.png"]],"video":"media/17.mp4"},{"key":"Stumble_F","cat":"갑판 균형","label":"앞으로 휘청이기","loop":false,"frames":[[0,"media/18-0.png"],[3,"media/18-1.png"],[6,"media/18-2.png"],[9,"media/18-3.png"],[12,"media/18-4.png"]],"video":"media/18.mp4"},{"key":"Slide_F","cat":"갑판 균형","label":"앞으로 밀려나기","loop":true,"frames":[[0,"media/19-0.png"],[6,"media/19-1.png"],[12,"media/19-2.png"],[18,"media/19-3.png"],[24,"media/19-4.png"]],"video":"media/19.mp4"},{"key":"Stumble_B","cat":"갑판 균형","label":"뒤로 휘청이기","loop":false,"frames":[[0,"media/20-0.png"],[3,"media/20-1.png"],[6,"media/20-2.png"],[9,"media/20-3.png"],[12,"media/20-4.png"]],"video":"media/20.mp4"},{"key":"Slide_B","cat":"갑판 균형","label":"뒤로 밀려나기","loop":true,"frames":[[0,"media/21-0.png"],[6,"media/21-1.png"],[12,"media/21-2.png"],[18,"media/21-3.png"],[24,"media/21-4.png"]],"video":"media/21.mp4"},{"key":"Grab_L","cat":"손잡이","label":"왼손으로 잡기","loop":false,"frames":[[0,"media/22-0.png"],[3,"media/22-1.png"],[6,"media/22-2.png"],[9,"media/22-3.png"],[12,"media/22-4.png"]],"video":"media/22.mp4"},{"key":"Hold_L","cat":"손잡이","label":"왼손으로 버티기","loop":true,"frames":[[0,"media/23-0.png"],[13,"media/23-1.png"],[26,"media/23-2.png"],[39,"media/23-3.png"],[54,"media/23-4.png"]],"video":"media/23.mp4"},{"key":"Release_L","cat":"손잡이","label":"왼손 떼기","loop":false,"frames":[[0,"media/24-0.png"],[3,"media/24-1.png"],[6,"media/24-2.png"],[9,"media/24-3.png"],[12,"media/24-4.png"]],"video":"media/24.mp4"},{"key":"LoseGrip_L","cat":"손잡이","label":"왼손 놓치기","loop":false,"frames":[[0,"media/25-0.png"],[3,"media/25-1.png"],[6,"media/25-2.png"],[9,"media/25-3.png"],[13,"media/25-4.png"]],"video":"media/25.mp4"},{"key":"Grab_R","cat":"손잡이","label":"오른손으로 잡기","loop":false,"frames":[[0,"media/26-0.png"],[3,"media/26-1.png"],[6,"media/26-2.png"],[9,"media/26-3.png"],[12,"media/26-4.png"]],"video":"media/26.mp4"},{"key":"Hold_R","cat":"손잡이","label":"오른손으로 버티기","loop":true,"frames":[[0,"media/27-0.png"],[13,"media/27-1.png"],[26,"media/27-2.png"],[39,"media/27-3.png"],[54,"media/27-4.png"]],"video":"media/27.mp4"},{"key":"Release_R","cat":"손잡이","label":"오른손 떼기","loop":false,"frames":[[0,"media/28-0.png"],[3,"media/28-1.png"],[6,"media/28-2.png"],[9,"media/28-3.png"],[12,"media/28-4.png"]],"video":"media/28.mp4"},{"key":"LoseGrip_R","cat":"손잡이","label":"오른손 놓치기","loop":false,"frames":[[0,"media/29-0.png"],[3,"media/29-1.png"],[6,"media/29-2.png"],[9,"media/29-3.png"],[13,"media/29-4.png"]],"video":"media/29.mp4"},{"key":"Fall","cat":"갑판 균형","label":"넘어지기","loop":false,"frames":[[0,"media/30-0.png"],[6,"media/30-1.png"],[12,"media/30-2.png"],[18,"media/30-3.png"],[27,"media/30-4.png"]],"video":"media/30.mp4"},{"key":"GetUp","cat":"갑판 균형","label":"일어서기","loop":false,"frames":[[0,"media/31-0.png"],[11,"media/31-1.png"],[22,"media/31-2.png"],[33,"media/31-3.png"],[47,"media/31-4.png"]],"video":"media/31.mp4"},{"key":"Recover","cat":"갑판 균형","label":"균형 회복","loop":false,"frames":[[0,"media/32-0.png"],[4,"media/32-1.png"],[8,"media/32-2.png"],[12,"media/32-3.png"],[18,"media/32-4.png"]],"video":"media/32.mp4"},{"key":"Run_To_Station","cat":"선상 작업","label":"작업 위치로 달려가기","loop":false,"frames":[[0,"media/33-0.png"],[7,"media/33-1.png"],[14,"media/33-2.png"],[21,"media/33-3.png"],[29,"media/33-4.png"]],"video":"media/33.mp4"},{"key":"Pull_Rope","cat":"선상 작업","label":"밧줄 당기기","loop":true,"frames":[[0,"media/34-0.png"],[14,"media/34-1.png"],[28,"media/34-2.png"],[42,"media/34-3.png"],[59,"media/34-4.png"]],"video":"media/34.mp4"},{"key":"Release_Rope","cat":"선상 작업","label":"밧줄 놓기","loop":false,"frames":[[0,"media/35-0.png"],[11,"media/35-1.png"],[22,"media/35-2.png"],[33,"media/35-3.png"],[44,"media/35-4.png"]],"video":"media/35.mp4"},{"key":"Coil_Rope","cat":"선상 작업","label":"밧줄 감기","loop":true,"frames":[[0,"media/36-0.png"],[14,"media/36-1.png"],[28,"media/36-2.png"],[42,"media/36-3.png"],[56,"media/36-4.png"]],"video":"media/36.mp4"},{"key":"Operate_Wheel","cat":"선상 작업","label":"조타륜 돌리기","loop":true,"frames":[[0,"media/37-0.png"],[32,"media/37-1.png"],[64,"media/37-2.png"],[96,"media/37-3.png"],[128,"media/37-4.png"]],"video":"media/37.mp4"},{"key":"Climb_Up","cat":"선상 작업","label":"사다리 오르기","loop":true,"frames":[[0,"media/38-0.png"],[11,"media/38-1.png"],[22,"media/38-2.png"],[33,"media/38-3.png"],[46,"media/38-4.png"]],"video":"media/38.mp4"},{"key":"Climb_Down","cat":"선상 작업","label":"사다리 내려가기","loop":true,"frames":[[0,"media/39-0.png"],[13,"media/39-1.png"],[26,"media/39-2.png"],[39,"media/39-3.png"],[55,"media/39-4.png"]],"video":"media/39.mp4"},{"key":"Lookout","cat":"선상 작업","label":"망보기","loop":true,"frames":[[0,"media/40-0.png"],[44,"media/40-1.png"],[88,"media/40-2.png"],[132,"media/40-3.png"],[178,"media/40-4.png"]],"video":"media/40.mp4"},{"key":"Carry","cat":"선상 작업","label":"짐 들고 걷기","loop":true,"frames":[[0,"media/41-0.png"],[9,"media/41-1.png"],[18,"media/41-2.png"],[27,"media/41-3.png"],[37,"media/41-4.png"]],"video":"media/41.mp4"},{"key":"Lift","cat":"선상 작업","label":"짐 들어 올리기","loop":false,"frames":[[0,"media/42-0.png"],[16,"media/42-1.png"],[32,"media/42-2.png"],[48,"media/42-3.png"],[64,"media/42-4.png"]],"video":"media/42.mp4"},{"key":"PutDown","cat":"선상 작업","label":"짐 내려놓기","loop":false,"frames":[[0,"media/43-0.png"],[15,"media/43-1.png"],[30,"media/43-2.png"],[45,"media/43-3.png"],[60,"media/43-4.png"]],"video":"media/43.mp4"},{"key":"Repair","cat":"선상 작업","label":"널빤지 손보기","loop":true,"frames":[[0,"media/44-0.png"],[20,"media/44-1.png"],[40,"media/44-2.png"],[60,"media/44-3.png"],[80,"media/44-4.png"]],"video":"media/44.mp4"},{"key":"Scrub_Deck","cat":"선상 작업","label":"갑판 닦기","loop":true,"frames":[[0,"media/45-0.png"],[18,"media/45-1.png"],[36,"media/45-2.png"],[54,"media/45-3.png"],[74,"media/45-4.png"]],"video":"media/45.mp4"},{"key":"Stretch","cat":"일상과 감정","label":"기지개 켜기","loop":false,"frames":[[0,"media/46-0.png"],[27,"media/46-1.png"],[54,"media/46-2.png"],[81,"media/46-3.png"],[111,"media/46-4.png"]],"video":"media/46.mp4"},{"key":"Wipe_Sweat","cat":"일상과 감정","label":"땀 닦기","loop":false,"frames":[[0,"media/47-0.png"],[17,"media/47-1.png"],[34,"media/47-2.png"],[51,"media/47-3.png"],[69,"media/47-4.png"]],"video":"media/47.mp4"},{"key":"Fold_Arms","cat":"일상과 감정","label":"팔짱 끼기","loop":false,"frames":[[0,"media/48-0.png"],[12,"media/48-1.png"],[24,"media/48-2.png"],[36,"media/48-3.png"],[49,"media/48-4.png"]],"video":"media/48.mp4"},{"key":"Lean_Rail","cat":"일상과 감정","label":"난간에 기대기","loop":true,"frames":[[0,"media/49-0.png"],[35,"media/49-1.png"],[70,"media/49-2.png"],[105,"media/49-3.png"],[141,"media/49-4.png"]],"video":"media/49.mp4"},{"key":"Talk","cat":"일상과 감정","label":"대화하기","loop":true,"frames":[[0,"media/50-0.png"],[33,"media/50-1.png"],[66,"media/50-2.png"],[99,"media/50-3.png"],[133,"media/50-4.png"]],"video":"media/50.mp4"},{"key":"Point","cat":"일상과 감정","label":"손으로 가리키기","loop":false,"frames":[[0,"media/51-0.png"],[17,"media/51-1.png"],[34,"media/51-2.png"],[51,"media/51-3.png"],[70,"media/51-4.png"]],"video":"media/51.mp4"},{"key":"Cheer","cat":"일상과 감정","label":"환호하기","loop":false,"frames":[[0,"media/52-0.png"],[20,"media/52-1.png"],[40,"media/52-2.png"],[60,"media/52-3.png"],[80,"media/52-4.png"]],"video":"media/52.mp4"},{"key":"Fear","cat":"일상과 감정","label":"겁먹기","loop":true,"frames":[[0,"media/53-0.png"],[19,"media/53-1.png"],[38,"media/53-2.png"],[57,"media/53-3.png"],[76,"media/53-4.png"]],"video":"media/53.mp4"},{"key":"Shield_Rain","cat":"일상과 감정","label":"비 가리기","loop":true,"frames":[[0,"media/54-0.png"],[23,"media/54-1.png"],[46,"media/54-2.png"],[69,"media/54-3.png"],[95,"media/54-4.png"]],"video":"media/54.mp4"},{"key":"Shiver","cat":"일상과 감정","label":"추위에 떨기","loop":true,"frames":[[0,"media/55-0.png"],[21,"media/55-1.png"],[42,"media/55-2.png"],[63,"media/55-3.png"],[84,"media/55-4.png"]],"video":"media/55.mp4"},{"key":"Ready","cat":"위기 대응","label":"경계 자세","loop":true,"frames":[[0,"media/56-0.png"],[17,"media/56-1.png"],[34,"media/56-2.png"],[51,"media/56-3.png"],[71,"media/56-4.png"]],"video":"media/56.mp4"},{"key":"Flinch","cat":"위기 대응","label":"움찔하기","loop":false,"frames":[[0,"media/57-0.png"],[8,"media/57-1.png"],[16,"media/57-2.png"],[24,"media/57-3.png"],[32,"media/57-4.png"]],"video":"media/57.mp4"},{"key":"Injured","cat":"위기 대응","label":"부상 부위 감싸기","loop":true,"frames":[[0,"media/58-0.png"],[26,"media/58-1.png"],[52,"media/58-2.png"],[78,"media/58-3.png"],[104,"media/58-4.png"]],"video":"media/58.mp4"},{"key":"Collapse","cat":"위기 대응","label":"쓰러지기","loop":false,"frames":[[0,"media/59-0.png"],[17,"media/59-1.png"],[34,"media/59-2.png"],[51,"media/59-3.png"],[71,"media/59-4.png"]],"video":"media/59.mp4"},{"key":"Assist","cat":"위기 대응","label":"동료 부축하기","loop":true,"frames":[[0,"media/60-0.png"],[18,"media/60-1.png"],[36,"media/60-2.png"],[54,"media/60-3.png"],[75,"media/60-4.png"]],"video":"media/60.mp4"},{"key":"Melee","cat":"위기 대응","label":"맨손으로 밀치기","loop":false,"frames":[[0,"media/61-0.png"],[8,"media/61-1.png"],[16,"media/61-2.png"],[24,"media/61-3.png"],[34,"media/61-4.png"]],"video":"media/61.mp4"},{"key":"Retreat","cat":"위기 대응","label":"뒤로 달려 물러나기","loop":true,"frames":[[0,"media/62-0.png"],[6,"media/62-1.png"],[12,"media/62-2.png"],[18,"media/62-3.png"],[24,"media/62-4.png"]],"video":"media/62.mp4"},{"key":"Surrender","cat":"위기 대응","label":"두 손 들고 항복하기","loop":false,"frames":[[0,"media/63-0.png"],[16,"media/63-1.png"],[32,"media/63-2.png"],[48,"media/63-3.png"],[64,"media/63-4.png"]],"video":"media/63.mp4"}]</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), clips=JSON.parse(el("data").textContent);
+el("data").remove();
+const movie=el("movie"), rail=el("rail"), play=el("play");
+const videoCount=clips.filter(c=>c.video).length;
+el("summary").textContent=(videoCount?"영상 "+videoCount+"개 · 30 fps":"정지 프레임 모음")+"  ·  ";
+const clean=s=>s.normalize("NFC").toLowerCase().replace(/[\s_-]+/g,"");
+const seconds=n=>(n/30).toFixed(2)+"초";
+const pad=n=>String(n).padStart(2,"0");
+let current=clips[0], visible=[], pos=2, request=0;
+el("total").textContent=clips.length+"개 동작 · "+clips.filter(c=>c.loop).length+"개 반복";
+for(const cat of new Set(clips.map(c=>c.cat)))el("group").add(new Option(cat,cat));
+for(const [i,c] of clips.entries()){
+  const b=c.button=document.createElement("button");
+  b.className="row";
+  b.innerHTML='<i class="mono">'+pad(i+1)+'</i><span><b>'+c.label+'</b><code>'+c.key+'</code></span>'+
+    '<span class="'+(c.loop?'loop':'dim')+'">'+(c.loop?'↻ 반복':'단발')+'</span>';
+  b.onclick=()=>{
+    selectClip(c);
+    if(el("viewer").getBoundingClientRect().top<0)el("viewer").scrollIntoView({block:"start"});
+  };
+  el("list").append(b);
+}
+const tiles=Array.from({length:5},(_,i)=>{
+  const b=document.createElement("button");
+  b.innerHTML='<img alt=""><time></time>';
+  b.onclick=()=>scrub(i);
+  el("strip").append(b);
+  return b;
+});
+function stamp(n){
+  el("stamp").textContent="F"+String(n).padStart(3,"0")+" · "+seconds(n);
+}
+function playbackUI(available){
+  play.hidden=el("restart").hidden=el("repeat").hidden=!available;
+  el("samples").hidden=available;
+  el("help").textContent=available?"정지 화면 5장 중 하나를 누르면 해당 장면에서 멈춥니다.":"이 동작은 정지 화면 5장으로 살펴볼 수 있습니다.";
+}
+function setRepeat(on){
+  movie.loop=on;
+  el("repeat").setAttribute("aria-pressed",on);
+}
+function movieControls(){
+  play.textContent=movie.hidden||movie.paused||movie.ended?"▶ 재생":"Ⅱ 일시정지";
+}
+function showProgress(){
+  if(movie.hidden)return;
+  const n=Math.min(current.frames[4][0],Math.floor(movie.currentTime*30+0.001));
+  rail.value=n;
+  rail.setAttribute("aria-valuetext",seconds(n));
+  stamp(n);
+}
+function noVideo(){
+  playbackUI(false);
+  scrub(pos);
+  el("help").textContent="영상 재생이 지원되지 않아 정지 화면 5장을 표시합니다.";
+}
+function runVideo(frame){
+  if(play.hidden)return;
+  const token=++request;
+  const end=current.frames[4][0];
+  if(frame!==undefined)movie.currentTime=frame>=end?0:frame/30;
+  movie.hidden=false;
+  el("hero").hidden=true;
+  el("angle").textContent="동영상";
+  el("num").textContent="30 FPS";
+  rail.max=end;
+  rail.setAttribute("aria-label","영상 재생 위치");
+  tiles.forEach(b=>b.removeAttribute("aria-current"));
+  showProgress();
+  movie.play().catch(err=>{
+    if(token!==request||err.name==="AbortError")return;
+    if(err.name==="NotAllowedError"){
+      scrub(0);
+      el("help").textContent="재생 버튼을 눌러 영상을 시작하세요.";
+    }else noVideo();
+  });
+}
+function toggle(){
+  if(movie.hidden)runVideo(current.frames[pos][0]);
+  else if(movie.ended)runVideo(0);
+  else if(movie.paused)runVideo();
+  else movie.pause();
+}
+movie.muted=true;
+movie.onclick=play.onclick=toggle;
+movie.onplay=movie.onpause=movie.onended=movieControls;
+movie.ontimeupdate=showProgress;
+movie.onerror=()=>{if(current.video&&movie.error)noVideo()};
+el("restart").onclick=()=>runVideo(0);
+el("repeat").onclick=()=>setRepeat(!movie.loop);
+function scrub(index){
+  ++request;
+  movie.pause();
+  movie.hidden=true;
+  el("hero").hidden=false;
+  movieControls();
+  rail.max=4;
+  rail.setAttribute("aria-label","샘플 프레임");
+  el("angle").textContent=["Walk","Walk_Backward","Run"].includes(current.key)?"측면":"정면 사선";
+  pos=Math.max(0,Math.min(4,index));
+  const [n,src]=current.frames[pos];
+  rail.value=pos;
+  rail.setAttribute("aria-valuetext",(pos+1)+"번째 샘플 · "+seconds(n));
+  el("hero").src=src;
+  el("hero").alt=current.label+" "+seconds(n)+" 시점";
+  stamp(n);
+  el("num").textContent=pad(pos+1)+" / 05";
+  tiles.forEach((b,i)=>b.setAttribute("aria-current",i===pos));
+}
+function step(direction){
+  if(movie.hidden){scrub(pos+direction);return}
+  const n=Math.floor(movie.currentTime*30+0.001);
+  const next=current.frames.findIndex(([f])=>direction>0?f>n:f>=n);
+  scrub(next===-1?4:direction>0?next:next-1);
+}
+function selectClip(c){
+  current.button.removeAttribute("aria-current");
+  current=c;
+  const b=c.button;
+  b.setAttribute("aria-current","true");
+  const r=b.getBoundingClientRect(), l=el("list").getBoundingClientRect();
+  if(r.top<l.top)el("list").scrollTop+=r.top-l.top;
+  if(r.bottom>l.bottom)el("list").scrollTop+=r.bottom-l.bottom;
+  el("name").textContent=c.label;
+  el("key").textContent=c.key;
+  el("duration").textContent=seconds(c.frames[4][0]);
+  el("kind").textContent=c.cat;
+  el("loop").textContent=c.loop?"↻ 반복":"단발";
+  el("loop").className=c.loop?"label loop":"label";
+  tiles.forEach((b,i)=>{
+    const [n,src]=c.frames[i];
+    b.firstChild.src=src;
+    b.lastChild.textContent=seconds(n);
+    b.setAttribute("aria-label",(i+1)+"번째 샘플 "+seconds(n));
+  });
+  scrub(pos);
+  playbackUI(!!c.video);
+  setRepeat(c.loop);
+  if(c.video){
+    movie.setAttribute("aria-label",c.label+" 영상");
+    movie.poster=c.frames[0][1];
+    movie.src=c.video;
+    runVideo();
+  }else{
+    movie.removeAttribute("src");
+    movie.load();
+  }
+}
+function filterClips(){
+  const q=clean(el("query").value).replace("로프","밧줄").replace("미끄러","밀려").replace("그립","손잡이");
+  const cat=el("group").value, mode=el("mode").value;
+  visible=clips.filter(c=>{
+    const match=(!cat||cat===c.cat)&&(!mode||mode===String(c.loop))&&
+       clean(c.label+" "+c.key+" "+c.cat).includes(q);
+    c.button.hidden=!match;
+    return match;
+  });
+  el("results").textContent=visible.length+" / "+clips.length+"개 동작";
+  el("none").hidden=visible.length!==0;
+  el("prev").disabled=el("next").disabled=visible.length<2;
+  if(visible.length&&(!visible.includes(current)||!current.button.hasAttribute("aria-current")))selectClip(visible[0]);
+}
+function jump(direction){
+  if(!visible.length)return;
+  const i=visible.indexOf(current);
+  const fromRow=document.activeElement===current.button;
+  selectClip(visible[(i+direction+visible.length)%visible.length]);
+  if(fromRow)current.button.focus({preventScroll:true});
+}
+el("query").oninput=el("group").onchange=el("mode").onchange=filterClips;
+el("clear").onclick=()=>{
+  el("query").value=el("group").value=el("mode").value="";
+  filterClips();
+};
+el("prev").onclick=()=>jump(-1);
+el("next").onclick=()=>jump(1);
+rail.oninput=()=>{
+  const n=Number(rail.value);
+  if(movie.hidden){scrub(n);return}
+  movie.pause();
+  movie.currentTime=n/30;
+  showProgress();
+};
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
+  if(e.target===el("query")&&e.key==="Enter"){e.target.blur();return}
+  if(e.target===el("query")||e.target.tagName==="SELECT")return;
+  switch(e.key){
+    case "ArrowLeft":step(-1);break;
+    case "ArrowRight":step(1);break;
+    case "ArrowUp":jump(-1);break;
+    case "ArrowDown":jump(1);break;
+    case " ":if(play.hidden||e.target.tagName==="BUTTON")return;toggle();break;
+    default:return;
+  }
+  e.preventDefault();
+});
+filterClips();
+</script>
+</html>
